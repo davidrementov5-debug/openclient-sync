@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def reply(self,status,body=''):
         data=body.encode('ascii'); self.send_response(status); self.send_header('Content-Type','text/plain; charset=us-ascii'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
-    def do_GET(self): self.reply(200,'OPEN CLIENT visual relay v1') if self.path=='/health' else self.reply(404)
+    def do_GET(self): self.reply(200,'OPEN CLIENT visual relay v1') if self.path.split('?')[0] in ('/', '/health', '/health/') else self.reply(404)
     def do_POST(self):
         if self.path!='/v1/sync': return self.reply(404)
         if not KEY or not hmac.compare_digest(self.headers.get('Authorization','').encode(),('Bearer '+KEY).encode()): return self.reply(401)
